@@ -479,3 +479,7 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
   .cs-cols, .tiles, .tiles.three, .tiles.four, .facts { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .case-title .ln span { transform: none; } }
+
+.case-facts { margin-top: clamp(1.5rem, 3vw, 2.5rem); max-width: 44ch; font-size: 1.1rem; line-height: 1.5; color: var(--muted); }
+.case-facts mark { background: linear-gradient(var(--hot), var(--hot)) 0 92% / 100% .42em no-repeat; color: var(--ink); padding: 0 .1em; }
+[data-theme="dark"] .case-facts mark { color: var(--plum); }
