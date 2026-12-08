@@ -147,8 +147,8 @@
     if (workSpans.length) {
       var wr = workSpans[0].getBoundingClientRect();
       var wp = clamp((vh - wr.top) / (vh + wr.height), 0, 1) - 0.5;
-      workSpans[0].style.setProperty('--sx', (wp * 14).toFixed(2) + 'vw');
-      if (workSpans[1]) workSpans[1].style.setProperty('--sx', (wp * -14).toFixed(2) + 'vw');
+      workSpans[0].style.setProperty('--sx', (wp * 6).toFixed(2) + 'vw');
+      if (workSpans[1]) workSpans[1].style.setProperty('--sx', (wp * -6).toFixed(2) + 'vw');
     }
     shapes.forEach(function (s) {
       var sp = parseFloat(s.getAttribute('data-speed') || '0.1'), rs = parseFloat(s.getAttribute('data-rot') || '0.05');

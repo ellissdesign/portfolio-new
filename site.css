@@ -184,9 +184,8 @@ body.menu-open .menu-btn-dot i { background: var(--plum); }
 
 /* ── Work (stacked cards) ── */
 .work { position: relative; }
-.work-title { font-weight: 400; font-size: clamp(3.5rem, 14vw, 14.5rem); line-height: .85; letter-spacing: -0.06em; padding-block: 2vw 4vw; margin-left: -.04em; }
+.work-title { font-weight: 400; font-size: clamp(3.5rem, 14vw, 14.5rem); line-height: .85; letter-spacing: -0.06em; padding-block: 2vw 4vw; text-align: center; }
 .work-title span { display: block; padding-bottom: .08em; translate: var(--sx, 0) 0; }
-.work-title span:nth-child(2) { margin-left: 22vw; }
 .stack { position: relative; padding-bottom: 6vh; }
 .stack-item { position: sticky; top: calc(var(--nav-h) + 4vh + var(--i, 0) * 22px); min-height: 78vh; margin-bottom: 12vh; display: flex; align-items: center; justify-content: center; }
 .stack-item:last-child { margin-bottom: 0; }
@@ -202,7 +201,6 @@ body.menu-open .menu-btn-dot i { background: var(--plum); }
 .stack-title { font-size: clamp(1.15rem, 1.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
 .stack-title a { text-decoration: none; }
 .stack-title a:hover { text-decoration: none; background: linear-gradient(var(--hot), var(--hot)) 0 92% / 100% .45em no-repeat; }
-[data-theme="dark"] .stack-title a:hover { color: var(--plum); }
 .stack-desc { color: var(--muted); margin-top: .35rem; max-width: 30ch; }
 .stack-item:nth-child(even) .stack-desc { margin-left: auto; }
 .stack-tags { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: .8rem; }
@@ -254,7 +252,6 @@ body.menu-open .menu-btn-dot i { background: var(--plum); }
 .page-hero { position: relative; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
 .page-title { font-weight: 400; font-size: clamp(2.7rem, 7vw, 7rem); line-height: .98; letter-spacing: -0.05em; max-width: 17ch; }
 .page-title em { font-style: normal; background: linear-gradient(var(--hot), var(--hot)) 0 88% / 100% .42em no-repeat; color: var(--ink); }
-[data-theme="dark"] .page-title em { color: var(--plum); }
 .about-layout { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; padding-bottom: clamp(3rem, 7vw, 6rem); }
 .about-photo { position: sticky; top: calc(var(--nav-h) + 1rem); }
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
@@ -274,7 +271,6 @@ body.menu-open .menu-btn-dot i { background: var(--plum); }
 .about-block .anno { left: 2rem; top: calc(100% + .2rem); --r: -3deg; }
 .about-work { border-top: 1px solid var(--line); padding-top: 2rem; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.15; letter-spacing: -0.03em; max-width: 26ch; }
 .about-work a { background: linear-gradient(var(--hot), var(--hot)) 0 90% / 100% .4em no-repeat; text-decoration: none; color: var(--ink); }
-[data-theme="dark"] .about-work a { color: var(--plum); }
 
 /* ── Contact page ── */
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; padding-block: clamp(1rem, 3vw, 2.5rem) clamp(3rem, 7vw, 6rem); }
@@ -339,7 +335,6 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
   .hero-photo-wrap { position: relative; top: auto; right: auto; max-width: 420px; margin-top: 2rem; }
   .hero-name-wrap { --u: clamp(3.6rem, 21vw, 9rem); }
   .badge { left: auto; right: .5rem; bottom: 1.5rem; width: 104px; height: 104px; }
-  .work-title span:nth-child(2) { margin-left: 8vw; }
   .stack-item { position: static; min-height: 0; margin-bottom: 4rem; display: block; }
   .stack-inner { display: flex; flex-direction: column; gap: 1.5rem; }
   .stack-info, .stack-item:nth-child(even) .stack-info { text-align: left; justify-self: start; padding: 0; order: 2; }
@@ -358,7 +353,6 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 
 [data-theme="dark"] .yes-list li:hover { color: var(--plum); }
 .hero-photo { transition: transform .35s ease-out; }
-[data-theme="dark"] .hero-stance .mark { color: var(--plum); }
 
 /* ═════════════ CASE STUDIES ═════════════ */
 .case-hero { position: relative; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); }
@@ -386,7 +380,6 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 .cs-label b { display: inline-block; font-weight: 400; margin-right: .6rem; color: var(--ink); }
 .cs-body h2 { font-weight: 400; font-size: clamp(2.2rem, 5.2vw, 5rem); line-height: .98; letter-spacing: -0.05em; max-width: 16ch; margin-bottom: 1.75rem; }
 .cs-body h2 em { font-style: normal; background: linear-gradient(var(--hot), var(--hot)) 0 90% / 100% .38em no-repeat; }
-[data-theme="dark"] .cs-body h2 em { color: var(--plum); }
 .cs-body p { max-width: 58ch; color: var(--muted); font-size: 1.12rem; line-height: 1.6; }
 .cs-body p + p { margin-top: 1rem; }
 .cs-body p strong { color: var(--ink); font-weight: 500; }
@@ -429,7 +422,6 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 .case-next .t { display: block; font-size: clamp(2.6rem, 9vw, 9rem); line-height: .92; letter-spacing: -0.055em; max-width: 14ch; }
 .case-next .t span { display: inline; background: linear-gradient(var(--hot), var(--hot)) 0 88% / 0 .35em no-repeat; transition: background-size .5s cubic-bezier(.2,.8,.2,1); }
 .case-next:hover .t span { background-size: 100% .35em; }
-[data-theme="dark"] .case-next:hover .t span { color: var(--plum); }
 .case-next .a { display: inline-block; margin-left: .15em; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 .case-next:hover .a { transform: translateX(.15em); }
 
@@ -482,4 +474,15 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 
 .case-facts { margin-top: clamp(1.5rem, 3vw, 2.5rem); max-width: 44ch; font-size: 1.1rem; line-height: 1.5; color: var(--muted); }
 .case-facts mark { background: linear-gradient(var(--hot), var(--hot)) 0 92% / 100% .42em no-repeat; color: var(--ink); padding: 0 .1em; }
-[data-theme="dark"] .case-facts mark { color: var(--plum); }
+
+/* Dark mode: keep text light and turn the lime marker into a thin underline so letters stay readable */
+[data-theme="dark"] .stack-title a:hover,
+[data-theme="dark"] .page-title em,
+[data-theme="dark"] .about-work a,
+[data-theme="dark"] .cs-body h2 em,
+[data-theme="dark"] .case-facts mark,
+[data-theme="dark"] .cta-link:hover span { background-size: 100% .13em; background-position: 0 97%; color: var(--ink); }
+[data-theme="dark"] .case-next .t span { background-position: 0 97%; background-size: 0 .13em; }
+[data-theme="dark"] .case-next:hover .t span { background-size: 100% .13em; color: var(--ink); }
+[data-theme="dark"] .hero-stance .mark path { stroke-width: 4px; }
+[data-theme="dark"] .hero-stance .mark svg { bottom: -.1em; height: .3em; }
