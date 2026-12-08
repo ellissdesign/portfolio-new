@@ -15,88 +15,133 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IBM+Plex+Mono&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<a href="#work" class="skip-link">Skip to content</a>
+<a href="#main" class="skip-link">Skip to content</a>
 
-<header>
-  <nav class="nav" aria-label="Primary">
-    <a href="index.html" class="nav-name">Ellis Victoria</a>
-    <div class="nav-links">
-      <a href="#work">Work</a>
-      <a href="about.html">About</a>
-      <a href="resume_2026.pdf" target="_blank" rel="noopener">Resume</a>
-      <a href="#contact">Contact</a>
-      <button type="button" class="theme-toggle" aria-label="Switch between light and dark theme" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-  </nav>
+<header class="nav">
+  <a href="index.html" class="nav-name">Ellis Victoria</a>
+  <div class="nav-right">
+    <button type="button" class="theme-toggle" aria-label="Switch between light and dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-dot" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <a href="contact.html" class="btn-touch">Get in touch</a>
+  </div>
 </header>
 
-<main>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Site menu">
+  <nav class="menu-links" aria-label="Primary">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:elliss.vitoria@gmail.com">elliss.vitoria@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
+  </div>
+</div>
+
+<main id="main">
   <section class="hero wrap">
     <p class="hero-kicker">Senior product designer · Porto, Portugal</p>
-    <h1 class="hero-title">I make big products feel <em>consistent</em>, one component at a time.</h1>
-    <p class="hero-sub">For the past few years I've worked on the design system behind six BMW Group brands. I'm looking for a senior role where systems thinking and good craft both matter. <a href="#contact">Say hello.</a></p>
+    <h1 class="hero-title">I make big products feel
+      <span class="hero-word">consistent<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="scribble" pathLength="1" d="M3 13 C 60 4, 120 17, 180 8 S 262 13, 297 6"/></svg></span>, one component at a time.</h1>
+    <p class="hero-sub">For the past few years I've worked on the design system behind six BMW Group brands. I'm looking for a senior role where systems thinking and good craft both matter. <a href="contact.html">Say hello.</a></p>
+    <p class="note" aria-hidden="true">six BMW Group brands, one library. no copy-paste!
+      <svg viewBox="0 0 90 60"><path d="M84 6 C 58 2, 22 14, 8 50 M8 50 L 8 34 M8 50 L 22 44"/></svg>
+    </p>
   </section>
 
-  <section class="section wrap" id="work" aria-labelledby="work-title">
-    <div class="section-head">
-      <h2 class="section-title" id="work-title">Selected work</h2>
-      <p class="section-note">5 projects, 2019 – now</p>
-    </div>
+  <section class="work wrap" id="work" aria-labelledby="work-title">
+    <h2 class="work-title" id="work-title">Selected work</h2>
 
-    <div class="work-grid">
-      <a class="card card-1 reveal" href="work-design-system.html">
-        <div class="card-media"><img src="neo-banner.webp" alt="NEO design system cover" width="1920" height="600"></div>
-        <div class="card-meta"><span>Critical TechWorks · BMW Group</span><span>2022 – now</span></div>
-        <h3 class="card-title">NEO: one component library for six car brands</h3>
-        <p class="card-desc">BMW, MINI, MOTORRAD, Rolls-Royce, ALPINA and Alphabet share the same components. A three-layer token system lets each brand look like itself.</p>
-      </a>
+    <div class="stack">
+      <article class="stack-item" style="--i:0">
+        <div class="stack-inner">
+          <a class="stack-media" href="work-design-system.html" tabindex="-1" aria-hidden="true"><img src="neo-card-img.webp" alt="" width="1400" height="924"></a>
+          <div class="stack-info">
+            <span class="meta">Critical TechWorks · 2022 – now</span>
+            <h3 class="stack-title"><a href="work-design-system.html">NEO: one component library for six car brands</a></h3>
+            <p class="stack-desc">BMW, MINI, MOTORRAD, Rolls-Royce, ALPINA and Alphabet share the same components.</p>
+            <p class="stack-tags">Design systems · Tokens · Automotive</p>
+          </div>
+          <svg class="hatch scribble" viewBox="0 0 440 60" aria-hidden="true"><path d="M4 8 C 110 3, 300 10, 436 5 L 434 54 C 300 57, 120 52, 6 56 Z"/><path d="M30 55 L 58 8 M72 54 L 100 8 M114 54 L 142 8 M156 54 L 184 8 M198 54 L 226 8 M240 54 L 268 8 M282 54 L 310 8 M324 54 L 352 8 M366 54 L 394 8"/></svg>
+          <p class="note note-neo" aria-hidden="true">start here! the one I work on every day
+            <svg viewBox="0 0 90 60"><path d="M84 6 C 58 2, 22 14, 8 50 M8 50 L 8 34 M8 50 L 22 44"/></svg>
+          </p>
+        </div>
+      </article>
 
-      <a class="card card-2 reveal" href="work-eurobic.html">
-        <div class="card-media"><img src="assets/eurobic/project-card.jpg" alt="EuroBic homebanking on desktop and mobile" width="1200" height="792" loading="lazy"></div>
-        <div class="card-meta"><span>EuroBic · Hi-Interactive</span><span>2019</span></div>
-        <h3 class="card-title">Homebanking for customers of every age</h3>
-        <p class="card-desc">A redesign of the web and mobile banking apps, built on OutSystems patterns.</p>
-      </a>
+      <article class="stack-item" style="--i:1">
+        <div class="stack-inner">
+          <a class="stack-media" href="work-eurobic.html" tabindex="-1" aria-hidden="true"><img src="assets/eurobic/project-card.webp" alt="" width="1200" height="792" loading="lazy"></a>
+          <div class="stack-info">
+            <span class="meta">Hi-Interactive · 2019</span>
+            <h3 class="stack-title"><a href="work-eurobic.html">EuroBic: homebanking for customers of every age</a></h3>
+            <p class="stack-desc">A redesign of the web and mobile banking apps, built on OutSystems patterns.</p>
+            <p class="stack-tags">Banking · Web · Mobile</p>
+          </div>
+        </div>
+      </article>
 
-      <a class="card card-3 reveal" href="work-galp.html">
-        <div class="card-media"><img src="assets/galp/project-card.png" alt="Galp icon set and style guide" width="1728" height="1117" loading="lazy"></div>
-        <div class="card-meta"><span>Galp · Hi-Interactive</span><span>2019</span></div>
-        <h3 class="card-title">Four icon styles from one grid</h3>
-        <p class="card-desc">Icons and a UI style guide for an energy company.</p>
-      </a>
+      <article class="stack-item" style="--i:2">
+        <div class="stack-inner">
+          <a class="stack-media" href="work-galp.html" tabindex="-1" aria-hidden="true"><img src="assets/galp/project-card.webp" alt="" width="1400" height="905" loading="lazy"></a>
+          <div class="stack-info">
+            <span class="meta">Hi-Interactive · 2019</span>
+            <h3 class="stack-title"><a href="work-galp.html">Galp: four icon styles from one grid</a></h3>
+            <p class="stack-desc">Icons and a UI style guide for an energy company.</p>
+            <p class="stack-tags">Iconography · Style guide · Energy</p>
+          </div>
+        </div>
+      </article>
 
-      <a class="card card-4 reveal" href="work-marte.html">
-        <div class="card-media"><img src="assets/marte/project-card.png" alt="Marte task management portal" width="1818" height="1200" loading="lazy"></div>
-        <div class="card-meta"><span>Marte · Wisout</span><span>2019</span></div>
-        <h3 class="card-title">A task portal people can pick up without training</h3>
-        <p class="card-desc">Untangling task hierarchies for an internal enterprise tool.</p>
-      </a>
+      <article class="stack-item" style="--i:3">
+        <div class="stack-inner">
+          <a class="stack-media" href="work-marte.html" tabindex="-1" aria-hidden="true"><img src="assets/marte/project-card.webp" alt="" width="1400" height="924" loading="lazy"></a>
+          <div class="stack-info">
+            <span class="meta">Wisout · 2019</span>
+            <h3 class="stack-title"><a href="work-marte.html">Marte: a task portal people can pick up without training</a></h3>
+            <p class="stack-desc">Untangling task hierarchies for an internal enterprise tool.</p>
+            <p class="stack-tags">Enterprise · Dashboards · OutSystems</p>
+          </div>
+        </div>
+      </article>
 
-      <a class="card card-5 reveal" href="work-ai-agent.html">
-        <div class="card-media"><img src="assets/ai-copilot/project-card.png" alt="Custom AI design agent used to build this site" width="1400" height="1029" loading="lazy"></div>
-        <div class="card-meta"><span>Personal project</span><span>2026</span></div>
-        <h3 class="card-title">Building with a custom AI agent</h3>
-        <p class="card-desc">How I set up an agent with my own standards and used it to build a site.</p>
-      </a>
+      <article class="stack-item" style="--i:4">
+        <div class="stack-inner">
+          <a class="stack-media" href="work-ai-agent.html" tabindex="-1" aria-hidden="true"><img src="assets/ai-copilot/project-card.webp" alt="" width="1400" height="1029" loading="lazy"></a>
+          <div class="stack-info">
+            <span class="meta">Personal project · 2026</span>
+            <h3 class="stack-title"><a href="work-ai-agent.html">Building with a custom AI agent</a></h3>
+            <p class="stack-desc">How I set up an agent with my own standards and used it to build a site.</p>
+            <p class="stack-tags">AI · Workflow · Experiment</p>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="section wrap" aria-labelledby="about-title">
-    <h2 class="section-title" id="about-title" style="margin-bottom:clamp(2rem,4vw,3.5rem)">A bit about me</h2>
+    <div class="section-head">
+      <h2 class="section-title" id="about-title">A bit about me</h2>
+    </div>
     <div class="about-strip reveal">
       <img src="portrait-home.jpg" alt="Portrait of Ellis Victoria" width="1000" height="1250" loading="lazy">
       <div>
-        <p>I started in visual arts, so I still look at composition and rhythm before pixels.</p>
+        <p class="lead">I started in visual arts, so I still look at composition and rhythm before pixels.</p>
         <p>These days most of my work is deciding what stays the same across products and what is allowed to change. I name things carefully, check accessibility early, and care about the handover to developers.</p>
-        <a class="text-link" href="about.html">More about me →</a>
+        <a class="link-arrow" href="about.html">More about me <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
@@ -108,7 +153,7 @@
     </div>
     <ul class="roles">
       <li class="role">
-        <div class="role-date">2022 – now</div>
+        <div class="role-date">2022 – NOW</div>
         <div>
           <h3 class="role-company">Critical TechWorks</h3>
           <p class="role-what">Design systems for BMW Group brands</p>
@@ -123,7 +168,7 @@
         <div class="role-date">2019 – 2022</div>
         <div>
           <h3 class="role-company">Hi-Interactive</h3>
-          <p class="role-what">UI designer — banking, icons, OutSystems</p>
+          <p class="role-what">UI designer: banking, icons, OutSystems</p>
           <ul>
             <li>Redesigned EuroBic's web and mobile homebanking.</li>
             <li>Drew Galp's icon set on a 24px grid, in four styles.</li>
@@ -141,19 +186,19 @@
     </ul>
   </section>
 
-  <section class="section wrap" id="contact" aria-labelledby="contact-title">
-    <h2 class="contact-title" id="contact-title">Got a design system that needs care? Let's talk.</h2>
-    <a class="contact-mail" href="mailto:elliss.vitoria@gmail.com">elliss.vitoria@gmail.com</a>
-    <div class="contact-links">
-      <a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
-    </div>
+  <section class="cta wrap" aria-labelledby="cta-title">
+    <h2 class="visually-hidden" id="cta-title" style="position:absolute;left:-9999px">Contact</h2>
+    <a class="cta-link" href="contact.html"><span>Let's work together →</span></a>
+    <a class="cta-mail" href="mailto:elliss.vitoria@gmail.com">elliss.vitoria@gmail.com</a>
+    <p class="note" aria-hidden="true">promise I read everything
+      <svg viewBox="0 0 90 60"><path d="M84 6 C 58 2, 22 14, 8 50 M8 50 L 8 34 M8 50 L 22 44"/></svg>
+    </p>
   </section>
 </main>
 
 <footer class="footer">
   <span>© 2026 Ellis Victoria</span>
-  <span>Porto, Portugal</span>
+  <span><a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Porto, Portugal</span>
 </footer>
 
 <script src="site.js"></script>
