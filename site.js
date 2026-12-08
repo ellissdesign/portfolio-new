@@ -77,14 +77,14 @@
       var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       var vx = cx - mouse.x, vy = cy - mouse.y;
       var d = Math.sqrt(vx * vx + vy * vy);
-      var radius = 260;
+      var radius = 120;
       var tx = 0, ty = 0, tr = 0;
       if (d < radius && d > 0) {
         var f = Math.pow(1 - d / radius, 1.5);
-        tx = (vx / d) * f * 46; ty = (vy / d) * f * 46 - f * 10; tr = (vx / d) * f * 12;
+        tx = (vx / d) * f * 14; ty = (vy / d) * f * 14; tr = (vx / d) * f * 3;
       }
       var s = lstate[i];
-      s.dx += (tx - s.dx) * 0.14; s.dy += (ty - s.dy) * 0.14; s.rot += (tr - s.rot) * 0.14;
+      s.dx += (tx - s.dx) * 0.1; s.dy += (ty - s.dy) * 0.1; s.rot += (tr - s.rot) * 0.1;
       if (Math.abs(s.dx) > 0.05 || Math.abs(s.dy) > 0.05 || Math.abs(tx - s.dx) > 0.05) moving = true;
       letters[i].style.setProperty('--dx', s.dx.toFixed(2) + 'px');
       letters[i].style.setProperty('--dy', s.dy.toFixed(2) + 'px');
@@ -106,10 +106,9 @@
       mouse.ny = (e.clientY / window.innerHeight - 0.5) * 2;
       if (letters.length && wide.matches) startLetters();
       if (photo && wide.matches) {
-        photo.style.setProperty('--px', (mouse.nx * -10).toFixed(1) + 'px');
-        photo.style.setProperty('--py', (mouse.ny * -8).toFixed(1) + 'px');
-        photo.style.setProperty('--pr', (mouse.nx * 1.2).toFixed(2) + 'deg');
-        if (photoImg) { photoImg.style.setProperty('--ix', (mouse.nx * 12).toFixed(1) + 'px'); photoImg.style.setProperty('--iy', (mouse.ny * 10).toFixed(1) + 'px'); }
+        photo.style.setProperty('--px', (mouse.nx * -3).toFixed(1) + 'px');
+        photo.style.setProperty('--py', (mouse.ny * -3).toFixed(1) + 'px');
+        if (photoImg) { photoImg.style.setProperty('--ix', (mouse.nx * 5).toFixed(1) + 'px'); photoImg.style.setProperty('--iy', (mouse.ny * 4).toFixed(1) + 'px'); }
       }
     }, { passive: true });
     document.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; });
@@ -138,7 +137,6 @@
   function update() {
     ticking = false;
     var sy = window.scrollY, vh = window.innerHeight;
-    setTone();
     if (reduce) return;
 
     if (heroLines.length && wide.matches) {
@@ -192,44 +190,6 @@
       });
     });
 
-    /* Magnetic buttons */
-    document.querySelectorAll('.btn-touch, .btn-send, .menu-btn-dot, .cta-link, .badge').forEach(function (el) {
-      el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        var x = (e.clientX - (r.left + r.width / 2)) * 0.25, y = (e.clientY - (r.top + r.height / 2)) * 0.3;
-        el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
-      });
-      el.addEventListener('mouseleave', function () { el.style.translate = ''; });
-    });
-
-    /* Marker-pen cursor trail */
-    var canvas = document.createElement('canvas');
-    canvas.id = 'trail'; canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-    var ctx = canvas.getContext('2d');
-    var pts = [];
-    function sizeCanvas() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    sizeCanvas(); window.addEventListener('resize', sizeCanvas);
-    window.addEventListener('mousemove', function (e) { pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (pts.length > 60) pts.shift(); }, { passive: true });
-    (function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      var now = performance.now();
-      pts = pts.filter(function (p) { return now - p.t < 520; });
-      if (pts.length > 2) {
-        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        for (var i = 1; i < pts.length; i++) {
-          var age = (now - pts[i].t) / 520;
-          ctx.strokeStyle = 'rgba(255,61,139,' + (0.75 * (1 - age)).toFixed(3) + ')';
-          ctx.lineWidth = 7 * (1 - age) + 1;
-          ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
-        }
-      }
-      requestAnimationFrame(draw);
-    })();
   }
 
   /* ── Contact form (Formspree) ── */
