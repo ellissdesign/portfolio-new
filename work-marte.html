@@ -3,187 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){try{if(sessionStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-  <title>Marte — Task Management — Ellis Victoria</title>
-  <meta name="description" content="Case study: transforming a cluttered enterprise task portal into a clear, scannable dashboard requiring no training.">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>Marte task portal — Ellis Victoria</title>
+  <meta name="description" content="Case study: turning a cluttered enterprise task portal into a clear dashboard that people can use without training.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Marte — Task Management — Ellis Victoria">
-  <meta property="og:description" content="Enterprise portal for complex task hierarchies — data visualisation and role-based flows, made readable.">
+  <meta property="og:title" content="Marte task portal — Ellis Victoria">
+  <meta property="og:description" content="A cluttered portal made clear enough to use without training.">
   <meta property="og:image" content="assets/marte/project-card.png">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="case.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IBM+Plex+Mono&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261208h">
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
 
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="progress-bar" aria-hidden="true"></div>
-
-<div class="loader" aria-hidden="true"><span class="loader-text">05</span></div>
-
-<nav class="nav" aria-label="Primary">
-  <a href="index.html" class="nav-name">Ellis V.</a>
+<header class="nav">
+  <a href="index.html" class="nav-name">Ellis Victoria</a>
   <div class="nav-right">
-    <a href="index.html#work" class="nav-back" data-hover>← Back to work</a>
-    <button type="button" class="theme-toggle" data-hover aria-label="Toggle light and dark theme" aria-pressed="false">
+    <button type="button" class="theme-toggle" aria-label="Switch between light and dark theme" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-dot" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <a href="contact.html" class="btn-touch">Get in touch</a>
   </div>
-</nav>
+</header>
 
-<div class="page" id="main">
-
-  <!-- HERO -->
-  <header class="cs-hero">
-    <div class="cs-eyebrow">Case Study · 05 · Wisout</div>
-    <h1 class="cs-title">
-      <span class="cs-title-line"><span>Task</span></span>
-      <span class="cs-title-line"><span class="outline">Management</span></span>
-    </h1>
-    <p class="cs-subtitle">Transforming a cluttered, confusing portal into a clear, modern environment workers could understand immediately — no training required.</p>
-  </header>
-
-  <!-- META -->
-  <div class="cs-meta">
-    <div class="cs-meta-cell"><div class="cs-meta-key">Year</div><div class="cs-meta-val">2019</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Role</div><div class="cs-meta-val">Designer</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Client</div><div class="cs-meta-val">Marte</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Scope</div><div class="cs-meta-val">Web Portal (OutSystems)</div></div>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Site menu">
+  <nav class="menu-links" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:elliss.vitoria@gmail.com">elliss.vitoria@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
   </div>
-
-  <!-- AT A GLANCE EXECUTIVE SUMMARY -->
-  <div class="cs-exec-summary fade-up">
-    <div class="cs-exec-title">⚡ Executive Summary (30-Sec Scan)</div>
-    <div class="cs-exec-grid">
-      <div>
-        <div class="cs-exec-item-title">Core Challenge</div>
-        <div class="cs-exec-item-value">Transform a cluttered, high-density enterprise task portal into an intuitive dashboard requiring zero formal employee training.</div>
-      </div>
-      <div>
-        <div class="cs-exec-item-title">OutSystems Architecture</div>
-        <div class="cs-exec-item-value">Re-architected task hierarchies around progressive disclosure, scannable status filters, priority badges, and OutSystems web patterns.</div>
-      </div>
-      <div>
-        <div class="cs-exec-item-title">Quantified Outcome</div>
-        <div class="cs-exec-item-value">Reduced operational task bottlenecks and friction, delivering zero-training onboarding for daily enterprise workers.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISUAL -->
-  <div class="cs-visual">
-    <img src="assets/marte/banner.png" alt="Marte task management portal" loading="lazy">
-  </div>
-
-  <!-- OVERVIEW -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Overview</div>
-    <h2 class="cs-heading fade-up">Clear task<br><em>management</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p>Marte is a portal for analysing and managing tasks. The existing system was complex and difficult for workers to navigate — creating friction in daily operations and reducing productivity.</p>
-        <p>The challenge was transforming a cluttered, confusing interface into a clear, modern environment that workers could use and understand immediately without extensive training.</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p>I designed a clean, structured web portal that simplified task workflows and made information hierarchy immediately apparent. The interface prioritises <strong>clarity over density</strong> — every element earns its place on screen.</p>
-        <p>Using OutSystems patterns as the component foundation ensured consistency with existing internal tools while introducing a significantly improved user experience.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- DECISIONS -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Decisions</div>
-    <h2 class="cs-heading fade-up">Decisions &amp;<br><em>rationale</em></h2>
-    <div class="cs-grid">
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">01</div>
-        <h3 class="cs-grid-title">Clarity over density</h3>
-        <p class="cs-grid-desc">Every element has to earn its place on screen. Generous whitespace and strong typography keep each view scannable instead of overwhelming.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">02</div>
-        <h3 class="cs-grid-title">A clear mental model</h3>
-        <p class="cs-grid-desc">Structure rebuilt around tasks, projects, and analytics, with progressive disclosure so detail appears only when it's needed.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">03</div>
-        <h3 class="cs-grid-title">Reusable components</h3>
-        <p class="cs-grid-desc">Task cards, status filters, priority badges, and data tables designed as a consistent set — predictable for users, efficient for developers.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">04</div>
-        <h3 class="cs-grid-title">OutSystems foundation</h3>
-        <p class="cs-grid-desc">Building on existing component patterns kept the portal consistent with internal tools and fast to ship.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Research</div>
-    <h2 class="cs-heading fade-up">Watching the<br><em>real workflow</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p>I interviewed the people who used the portal every day and mapped their existing task workflows end to end. Seeing the work as they experienced it surfaced exactly where the tool fought them rather than helped them.</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p>Three problems dominated: <strong>information overload</strong>, <strong>unclear hierarchy</strong>, and <strong>too many steps</strong> to complete common actions. Naming them precisely turned a vague "it's confusing" into a concrete list the design could answer to.</p>
-      </div>
-    </div>
-    <figure class="cs-figure cs-figure--zoom fade-up">
-      <img src="assets/marte/site-map.png" alt="Site map of the Marte task management portal workflow" loading="lazy">
-    </figure>
-  </section>
-
-  <!-- OUTCOMES -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Outcomes</div>
-    <h2 class="cs-heading fade-up">What was<br><em>delivered</em></h2>
-    <div class="cs-outcomes">
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">1</div><div class="cs-outcome-label">Web portal</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">✓</div><div class="cs-outcome-label">Task dashboard</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">✓</div><div class="cs-outcome-label">Clear UX</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">OS</div><div class="cs-outcome-label">OutSystems patterns</div></div>
-    </div>
-    <div class="cs-tags">
-      <span class="cs-tag">Enterprise</span>
-      <span class="cs-tag">Dashboard</span>
-      <span class="cs-tag">Data Visualisation</span>
-      <span class="cs-tag">OutSystems</span>
-      <span class="cs-tag">UX Research</span>
-    </div>
-    <figure class="cs-figure cs-figure--zoom fade-up">
-      <img src="assets/marte/all-screens.png" alt="All screens of the Marte task management portal" loading="lazy">
-    </figure>
-  </section>
-
-  <!-- NEXT -->
-  <a href="work-design-system.html" class="cs-next-link cs-next" data-hover style="display:block;">
-    <div class="cs-next-label">Next project</div>
-    <div class="cs-next-title">Multi-Brand Design System</div>
-    <span class="cs-next-arrow">→</span>
-  </a>
-
-  <footer class="footer">
-    <span>© 2026 Ellis Victoria</span>
-    <span>Porto, Portugal</span>
-  </footer>
-
 </div>
 
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="case.js"></script>
+<main id="main">
+  <header class="case-hero wrap">
+    <p class="case-eyebrow"><a href="index.html#work">← All work</a><span>Marte · Wisout</span></p>
+    <h1 class="case-title"><span class="ln"><span>A task portal,</span></span><span class="ln"><span>no training needed</span></span></h1>
+    <p class="case-sub">Turning a cluttered, confusing portal into a clear workspace that people understand straight away.</p>
+    <dl class="case-meta">
+      <div><dt>Year</dt><dd>2019</dd></div>
+      <div><dt>Role</dt><dd>Designer</dd></div>
+      <div><dt>Client</dt><dd>Marte</dd></div>
+      <div><dt>Scope</dt><dd>Web portal, on OutSystems</dd></div>
+    </dl>
+    <div class="case-cover">
+      <img src="assets/marte/banner.webp" alt="Marte task management portal" width="2400" height="750" fetchpriority="high">
+      <p class="anno anno--d" aria-hidden="true"><svg class="arr" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M60 4 C 40 2, 16 12, 6 38 M6 38 L 15.8 29.5 M6 38 L 4.4 25.1"/></svg><span class="txt">no manual required (that was the goal)</span></p>
+    </div>
+  </header>
 
+  <section class="cs wrap">
+    <div class="cs-label"><b>01</b>The problem</div>
+    <div class="cs-body">
+      <h2>Complex, and it <em>showed</em></h2>
+      <div class="cs-cols">
+        <p>Marte is a portal for analysing and managing tasks. The existing system was hard to navigate, which created friction in daily work and slowed people down.</p>
+        <p>The goal was a clear, modern environment that workers could use right away, without long training.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>02</b>Research</div>
+    <div class="cs-body">
+      <h2>Watching the <em>real</em> workflow</h2>
+      <p>I interviewed the people who used the portal every day and mapped their task workflows from start to finish. Seeing the work as they lived it showed exactly where the tool fought them.</p>
+      <div class="tiles three">
+        <div class="tile"><span class="k">Problem 01</span><h3>Information overload</h3><p>Too much on screen at once, with no sense of what mattered.</p></div>
+        <div class="tile"><span class="k">Problem 02</span><h3>Unclear hierarchy</h3><p>It was hard to tell how tasks, projects and people related.</p></div>
+        <div class="tile"><span class="k">Problem 03</span><h3>Too many steps</h3><p>Common actions needed far more clicks than they should.</p></div>
+      </div>
+      <p style="margin-top:1.5rem">Naming the problems turned a vague "it's confusing" into a concrete list the design had to answer.</p>
+      <figure class="cs-figure">
+        <img src="assets/marte/site-map.webp" alt="Site map of the Marte task management portal workflow" width="2400" height="985" loading="lazy">
+        <figcaption>Site map</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>03</b>Decisions</div>
+    <div class="cs-body">
+      <h2>Every element <em>earns</em> its place</h2>
+      <ol class="steps">
+        <li><div><h3>Clarity over density</h3><p>Generous whitespace and strong type keep each view scannable instead of overwhelming.</p></div></li>
+        <li><div><h3>A clear mental model</h3><p>Structure rebuilt around tasks, projects and analytics, with progressive disclosure so detail appears only when needed.</p></div></li>
+        <li><div><h3>Reusable components</h3><p>Task cards, status filters, priority badges and data tables designed as one consistent set: predictable for users, efficient for developers.</p></div></li>
+        <li><div><h3>OutSystems foundation</h3><p>Building on existing patterns kept the portal consistent with internal tools and quick to ship.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>04</b>The result</div>
+    <div class="cs-body">
+      <h2>All the <em>screens</em></h2>
+      <p>A clean, structured web portal where the hierarchy is obvious at a glance.</p>
+      <figure class="cs-figure">
+        <img src="assets/marte/all-screens.webp" alt="All screens of the Marte task management portal" width="2400" height="1145" loading="lazy">
+      </figure>
+      <p style="margin-top:2rem"><span class="todo">[ADD: how you know it worked, e.g. feedback from users, onboarding time, adoption]</span></p>
+      <ul class="tagrow" aria-label="Topics">
+        <li>Enterprise</li><li>Dashboards</li><li>Data visualisation</li><li>OutSystems</li><li>UX research</li>
+      </ul>
+    </div>
+  </section>
+
+  <a href="work-design-system.html" class="case-next wrap">
+    <span class="k">Back to the start</span>
+    <span class="t"><span>NEO: one library, six car brands</span><span class="a">→</span></span>
+  </a>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Ellis Victoria</span>
+  <span><a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Porto, Portugal</span>
+</footer>
+
+<script src="site.js?v=20261208h"></script>
 </body>
 </html>

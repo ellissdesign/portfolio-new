@@ -3,205 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){try{if(sessionStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-  <title>Galp — Iconography &amp; Styleguide — Ellis Victoria</title>
-  <meta name="description" content="Case study: four icon styles from a single 24px grid, unifying Galp's fragmented visual language across web and mobile.">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>Galp icons and style guide — Ellis Victoria</title>
+  <meta name="description" content="Case study: four icon styles built from one grid, plus a documented UI component library for Galp.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Galp — Iconography &amp; Styleguide — Ellis Victoria">
-  <meta property="og:description" content="Four icon styles from a single grid — a complete visual language for an energy company's digital ecosystem.">
+  <meta property="og:title" content="Galp icons and style guide — Ellis Victoria">
+  <meta property="og:description" content="Four icon styles from a single grid, and one source of truth for UI.">
   <meta property="og:image" content="assets/galp/project-card.png">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="case.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IBM+Plex+Mono&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261208h">
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
 
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="progress-bar" aria-hidden="true"></div>
-
-<div class="loader" aria-hidden="true"><span class="loader-text">03</span></div>
-
-<nav class="nav" aria-label="Primary">
-  <a href="index.html" class="nav-name">Ellis V.</a>
+<header class="nav">
+  <a href="index.html" class="nav-name">Ellis Victoria</a>
   <div class="nav-right">
-    <a href="index.html#work" class="nav-back" data-hover>← Back to work</a>
-    <button type="button" class="theme-toggle" data-hover aria-label="Toggle light and dark theme" aria-pressed="false">
+    <button type="button" class="theme-toggle" aria-label="Switch between light and dark theme" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-dot" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <a href="contact.html" class="btn-touch">Get in touch</a>
   </div>
-</nav>
+</header>
 
-<div class="page" id="main">
-
-  <!-- HERO -->
-  <header class="cs-hero">
-    <div class="cs-eyebrow">Case Study · 03 · Galp</div>
-    <h1 class="cs-title">
-      <span class="cs-title-line"><span>Iconography</span></span>
-      <span class="cs-title-line"><span class="outline">&amp; Styleguide</span></span>
-    </h1>
-    <p class="cs-subtitle">Four distinct icon styles from a single grid — plus a full component library — unifying a fragmented visual language across an energy company's entire digital ecosystem.</p>
-  </header>
-
-  <!-- META -->
-  <div class="cs-meta">
-    <div class="cs-meta-cell"><div class="cs-meta-key">Year</div><div class="cs-meta-val">2019</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Role</div><div class="cs-meta-val">Designer</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Client</div><div class="cs-meta-val">Galp</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Scope</div><div class="cs-meta-val">Iconography + Styleguide</div></div>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Site menu">
+  <nav class="menu-links" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:elliss.vitoria@gmail.com">elliss.vitoria@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
   </div>
-  <!-- AT A GLANCE EXECUTIVE SUMMARY -->
-  <div class="cs-exec-summary fade-up">
-    <div class="cs-exec-title">⚡ Executive Summary (30-Sec Scan)</div>
-    <div class="cs-exec-grid">
-      <div>
-        <div class="cs-exec-item-title">Core Challenge</div>
-        <div class="cs-exec-item-value">Eliminate fragmented, conflicting icon libraries and UI patterns across Galp's web and mobile energy apps.</div>
-      </div>
-      <div>
-        <div class="cs-exec-item-title">System Grid Solution</div>
-        <div class="cs-exec-item-value">Engineered a 24×24px base grid (1.5px stroke, 2px safe zone) delivering <strong>4 icon styles</strong> (Galp Form/Simple, Fill/Outline) from a single grid.</div>
-      </div>
-      <div>
-        <div class="cs-exec-item-title">Quantified Outcome</div>
-        <div class="cs-exec-item-value">Unified 100% of web/mobile icons and core components (buttons, badges, tabs, cards) into a single digital ecosystem styleguide.</div>
-      </div>
-    </div>
-  </div>
-  <!-- VISUAL -->
-  <div class="cs-visual">
-    <img src="assets/galp/banner.png" alt="Galp iconography and styleguide" loading="lazy">
-  </div>
-
-  <!-- OVERVIEW -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Overview</div>
-    <h2 class="cs-heading fade-up">Unifying a fragmented<br><em>visual language</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p>Galp's digital products — web apps and mobile apps — were using inconsistent icon and component styles. Different products had sourced icons from different libraries, resulting in a disjointed visual experience that undermined brand cohesion.</p>
-        <p>The challenge was analysing all components in use across the ecosystem and unifying them into one consistent system that could serve every product and platform.</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p>I created a unified iconography system with <strong>four distinct styles</strong> and a UI component library — buttons, badges, switches, sliders, tabs, and cards — all documented in a comprehensive style guide.</p>
-        <p>The result brought visual consistency across web and mobile products, eliminated duplicate components, and provided a scalable foundation for future growth.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- STYLE GUIDE -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Style Guide</div>
-    <h2 class="cs-heading fade-up">A documented<br><em>component library</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p>Beyond iconography, Galp's products needed a single source of truth for UI. I audited every component in use across web and mobile, then consolidated them into one documented library — buttons, badges, switches, sliders, tabs and cards, each rebuilt to a shared specification.</p>
-        <p>States, sizing, spacing and behaviour were defined once, so the same component behaved identically everywhere it appeared.</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p>The style guide captured usage rules, do's and don'ts, and the rationale behind each decision — letting teams apply components consistently without reinventing them.</p>
-        <p>It became the reference that kept every product visually aligned and accelerated design-to-development handoff.</p>
-      </div>
-    </div>
-    <figure class="cs-figure cs-figure--zoom fade-up">
-      <img src="assets/galp/components.png" alt="Galp UI component library — buttons, badges, switches, sliders, tabs and cards" loading="lazy">
-    </figure>
-  </section>
-
-  <!-- ICONOGRAPHY -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Iconography</div>
-    <h2 class="cs-heading fade-up">Four styles,<br><em>one system</em></h2>
-
-    <figure class="cs-figure fade-up">
-      <img src="assets/galp/icons.png" alt="The unified Galp icon set across the digital ecosystem" loading="lazy">
-    </figure>
-
-    <div class="cs-grid">
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Style 01</div>
-        <h3 class="cs-grid-title">Galp Form Fill</h3>
-        <p class="cs-grid-desc">Bold, filled icons with the Galp form language — for primary contexts and marketing surfaces.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Style 02</div>
-        <h3 class="cs-grid-title">Galp Form Outline</h3>
-        <p class="cs-grid-desc">Outlined counterparts following the same construction, for lighter, dense UI contexts.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Style 03</div>
-        <h3 class="cs-grid-title">Simple Fill</h3>
-        <p class="cs-grid-desc">Stripped-back filled icons for compact interfaces where clarity matters most.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Style 04</div>
-        <h3 class="cs-grid-title">Simple Outline</h3>
-        <p class="cs-grid-desc">Minimal outline set for the densest UI — toolbars, tables, and system controls.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- GRID & RULES -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Construction</div>
-    <h2 class="cs-heading fade-up">Grid &amp;<br><em>rules</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p>All icons are constructed on a <strong>24×24px grid</strong> with a 2px safe zone. Key shapes are optically corrected to appear visually consistent rather than mathematically identical.</p>
-        <p>Stroke width is fixed at 1.5px for outline icons. Corner radii follow a consistent rule — 1px inner, 2px outer — creating subtle, uniform roundness across the set.</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p>Each icon follows strict alignment rules: centred within the grid, optically balanced, and tested at both 16px and 24px to ensure readability at all target sizes.</p>
-        <p><strong>Naming as a feature.</strong> A strict, function-based naming convention made icons discoverable and safe to extend — good names treated as part of the design, not an afterthought.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- OUTCOMES -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Outcomes</div>
-    <h2 class="cs-heading fade-up">What was<br><em>delivered</em></h2>
-    <div class="cs-outcomes">
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">4</div><div class="cs-outcome-label">Icon styles, one grid</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">1</div><div class="cs-outcome-label">Unified component library</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">24px</div><div class="cs-outcome-label">Base construction grid</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">0</div><div class="cs-outcome-label">Conflicting components</div></div>
-    </div>
-    <div class="cs-tags">
-      <span class="cs-tag">Iconography</span>
-      <span class="cs-tag">Styleguide</span>
-      <span class="cs-tag">Component Library</span>
-      <span class="cs-tag">Grid Systems</span>
-      <span class="cs-tag">Naming Conventions</span>
-    </div>
-  </section>
-
-  <!-- NEXT -->
-  <a href="work-eurobic.html" class="cs-next-link cs-next" data-hover style="display:block;">
-    <div class="cs-next-label">Next project</div>
-    <div class="cs-next-title">EuroBic — Homebanking</div>
-    <span class="cs-next-arrow">→</span>
-  </a>
-
-  <footer class="footer">
-    <span>© 2026 Ellis Victoria</span>
-    <span>Porto, Portugal</span>
-  </footer>
-
 </div>
 
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="case.js"></script>
+<main id="main">
+  <header class="case-hero wrap">
+    <p class="case-eyebrow"><a href="index.html#work">← All work</a><span>Galp · Hi-Interactive</span></p>
+    <h1 class="case-title"><span class="ln"><span>Four icon styles,</span></span><span class="ln"><span>one grid</span></span></h1>
+    <p class="case-sub">An icon system and a UI style guide that replaced a patchwork of libraries across an energy company's apps.</p>
+    <dl class="case-meta">
+      <div><dt>Year</dt><dd>2019</dd></div>
+      <div><dt>Role</dt><dd>Designer</dd></div>
+      <div><dt>Client</dt><dd>Galp</dd></div>
+      <div><dt>Scope</dt><dd>Icons and style guide</dd></div>
+    </dl>
+    <div class="case-cover">
+      <img src="assets/galp/banner.webp" alt="Galp iconography and style guide" width="2400" height="750" fetchpriority="high">
+      <p class="anno anno--d" aria-hidden="true"><svg class="arr" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M60 4 C 40 2, 16 12, 6 38 M6 38 L 15.8 29.5 M6 38 L 4.4 25.1"/></svg><span class="txt">24px, 1.5px stroke, lots of squinting</span></p>
+    </div>
+  </header>
 
+  <section class="cs wrap">
+    <div class="cs-label"><b>01</b>The problem</div>
+    <div class="cs-body">
+      <h2>A patchwork of <em>icons</em></h2>
+      <div class="cs-cols">
+        <p>Galp's web and mobile products used icons and components from different libraries. Together they felt disjointed and weakened the brand.</p>
+        <p>The job was to look at every component in use, then merge them into one consistent system that could serve every product and platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>02</b>The icons</div>
+    <div class="cs-body">
+      <h2>Four styles, <em>one</em> system</h2>
+      <p>All four styles share the same construction, so they sit together and can be swapped by context.</p>
+      <figure class="cs-figure">
+        <img src="assets/galp/icons.webp" alt="The unified Galp icon set across the digital ecosystem" width="1800" height="535" loading="lazy">
+      </figure>
+      <div class="tiles">
+        <div class="tile"><span class="k">Style 01</span><h3>Galp Form Fill</h3><p>Bold, filled icons with the Galp form language, for primary contexts and marketing.</p></div>
+        <div class="tile"><span class="k">Style 02</span><h3>Galp Form Outline</h3><p>The outlined counterpart, same construction, for lighter and denser UI.</p></div>
+        <div class="tile"><span class="k">Style 03</span><h3>Simple Fill</h3><p>Stripped-back filled icons for compact interfaces where clarity matters most.</p></div>
+        <div class="tile"><span class="k">Style 04</span><h3>Simple Outline</h3><p>A minimal outline set for the densest UI: toolbars, tables and system controls.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>03</b>The rules</div>
+    <div class="cs-body">
+      <h2>Grid and <em>construction</em></h2>
+      <div class="facts">
+        <div><span class="n">24px</span><span class="l">base grid, 2px safe zone</span></div>
+        <div><span class="n">1.5px</span><span class="l">stroke on outline icons</span></div>
+        <div><span class="n">1 / 2px</span><span class="l">inner and outer corner radii</span></div>
+        <div><span class="n">16 + 24</span><span class="l">sizes every icon is tested at</span></div>
+      </div>
+      <p style="margin-top:2rem">Key shapes are optically corrected so they look consistent rather than mathematically identical. Each icon is centred, balanced, and checked at 16px and 24px.</p>
+      <p><strong>Naming as a feature.</strong> A strict, function-based naming convention made icons easy to find and safe to extend. Good names are part of the design, not an afterthought.</p>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>04</b>The style guide</div>
+    <div class="cs-body">
+      <h2>One source of truth for <em>UI</em></h2>
+      <p>I audited every component in use across web and mobile, then rebuilt them into one documented library: buttons, badges, switches, sliders, tabs and cards, each to a shared specification.</p>
+      <p>States, sizing, spacing and behaviour were defined once, so a component behaves the same wherever it appears. The guide also records usage rules, do's and don'ts, and the reasoning behind each choice, which sped up handoff to developers.</p>
+      <figure class="cs-figure">
+        <img src="assets/galp/components.webp" alt="Galp UI component library: buttons, badges, switches, sliders, tabs and cards" width="1800" height="536" loading="lazy">
+      </figure>
+      <p style="margin-top:2rem"><span class="todo">[ADD: anything measurable, e.g. how many products adopted it]</span></p>
+      <ul class="tagrow" aria-label="Topics">
+        <li>Iconography</li><li>Style guide</li><li>Component library</li><li>Grid systems</li><li>Naming</li>
+      </ul>
+    </div>
+  </section>
+
+  <a href="work-marte.html" class="case-next wrap">
+    <span class="k">Next project</span>
+    <span class="t"><span>Marte: a task portal that needs no training</span><span class="a">→</span></span>
+  </a>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Ellis Victoria</span>
+  <span><a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Porto, Portugal</span>
+</footer>
+
+<script src="site.js?v=20261208h"></script>
 </body>
 </html>

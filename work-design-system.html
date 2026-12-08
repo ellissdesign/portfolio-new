@@ -3,564 +3,233 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){try{if(sessionStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-  <title>Multi-Brand Design System — Ellis Victoria</title>
-  <meta name="description" content="Case study: a three-layer Figma token architecture powering a single component library across six BMW Group brands, with zero component duplication.">
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>NEO design system — Ellis Victoria</title>
+  <meta name="description" content="Case study: NEO, one component library and a three-layer token system shared by six BMW Group brands.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Multi-Brand Design System — Ellis Victoria">
-  <meta property="og:description" content="One component library, six brand identities, three-layer token architecture — zero duplication.">
-  <meta property="og:image" content="neo-banner.webp">
+  <meta property="og:title" content="NEO design system — Ellis Victoria">
+  <meta property="og:description" content="One component library for BMW, MINI, MOTORRAD, Rolls-Royce, ALPINA and Alphabet.">
+  <meta property="og:image" content="neo-card-img.jpg">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=general-sans@400,500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700&family=Poppins:wght@600;700&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Jost:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="case.css">
-  <style>
-    /* ── BRAND SWAP DEMO ─────────────────────────────────────────── */
-    .demo {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: rgba(10,10,10,0.6);
-      backdrop-filter: blur(8px);
-    }
-    [data-theme="light"] .demo { background: rgba(244,244,239,0.75); }
-    .demo-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.5rem 2rem;
-      background: #161616;
-      border-bottom: 1px solid rgba(245,245,240,0.12);
-      flex-wrap: wrap;
-    }
-    [data-theme="light"] .demo-header {
-      background: #f4f4ef;
-      border-bottom-color: rgba(10,10,10,0.1);
-    }
-    .demo-title {
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(245,245,240,0.72);
-    }
-    [data-theme="light"] .demo-title { color: rgba(10,10,10,0.65); }
-    .brand-switcher {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .brand-btn {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      padding: 0.45rem 0.95rem;
-      border: 1px solid rgba(245,245,240,0.25);
-      border-radius: 100px;
-      color: rgba(245,245,240,0.78);
-      background: rgba(245,245,240,0.05);
-      cursor: pointer;
-      transition: color 0.3s, border-color 0.3s, background 0.3s;
-    }
-    [data-theme="light"] .brand-btn {
-      color: rgba(10,10,10,0.72);
-      background: rgba(10,10,10,0.04);
-      border-color: rgba(10,10,10,0.2);
-    }
-    .brand-btn:hover { color: var(--white); border-color: rgba(245,245,240,0.5); background: rgba(245,245,240,0.1); }
-    [data-theme="light"] .brand-btn:hover { color: #000; border-color: rgba(10,10,10,0.4); background: rgba(10,10,10,0.08); }
-    .brand-btn.active {
-      color: var(--black);
-      border-color: transparent;
-    }
-    .demo-body {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-    }
-
-    /* Component stage — themed per brand */
-    .comp-stage {
-      --stage-bg: #f4f4f2;
-      --stage-fg: #0a0a0a;
-      --stage-muted: #6b6b66;
-      --stage-border: #cfcfca;
-      --stage-field: #ffffff;
-      --stage-font: 'Inter', sans-serif;
-      background: var(--stage-bg);
-      color: var(--stage-fg);
-      padding: 3rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-      transition: background 0.4s, color 0.4s;
-    }
-    .comp-stage.dark {
-      --stage-bg: #0e0e0e;
-      --stage-fg: #f5f5f0;
-      --stage-muted: #9a9a92;
-      --stage-border: #2a2a2a;
-      --stage-field: #161616;
-    }
-    .stage-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      text-align: center;
-    }
-    .stage-theme {
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--stage-muted);
-    }
-    .stage-brand {
-      font-family: var(--stage-font);
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--stage-fg);
-    }
-    .comp-btn {
-      padding: 0.9rem 1.75rem;
-      font-family: var(--stage-font);
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: none;
-      cursor: default;
-      transition: background 0.4s, color 0.4s, border-radius 0.4s, letter-spacing 0.4s, text-transform 0.4s;
-    }
-    .comp-badge {
-      align-self: center;
-      font-family: var(--stage-font);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      background: var(--stage-fg);
-      color: var(--stage-bg);
-      width: fit-content;
-    }
-    .comp-switch {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      justify-content: center;
-    }
-    .comp-switch-track {
-      width: 46px;
-      height: 24px;
-      border-radius: 999px;
-      background: #cfcfca;
-      position: relative;
-      transition: background 0.4s;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .comp-switch-knob {
-      position: absolute;
-      top: 2px; left: 2px;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: #fff;
-      transition: transform 0.3s;
-    }
-    .comp-switch-track.on .comp-switch-knob { transform: translateX(22px); }
-    .comp-switch-text {
-      font-family: var(--stage-font);
-      font-size: 0.9rem;
-      color: var(--stage-fg);
-    }
-    .comp-field { display: flex; flex-direction: column; gap: 0.45rem; }
-    .comp-field-label {
-      font-family: var(--stage-font);
-      font-size: 0.85rem;
-      color: var(--stage-muted);
-    }
-    .comp-select {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0.9rem;
-      border: 1px solid var(--stage-border);
-      background: var(--stage-field);
-      font-family: var(--stage-font);
-      font-size: 0.9rem;
-      color: var(--stage-fg);
-      transition: border-color 0.4s, background 0.4s;
-    }
-    .comp-select svg { opacity: 0.6; }
-    .comp-helper {
-      font-family: var(--stage-font);
-      font-size: 0.78rem;
-      color: var(--stage-muted);
-    }
-
-    /* Token resolution panel */
-    .token-resolve {
-      background: var(--black);
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-    .resolve-head {
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 0.75rem;
-    }
-    .resolve-row {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.7rem 0.9rem;
-      background: rgba(245,245,240,0.03);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
-    .resolve-name {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-    .resolve-arrow {
-      height: 1px;
-      background: linear-gradient(90deg, var(--border), rgba(0,255,179,0.4));
-      position: relative;
-    }
-    .resolve-arrow::after {
-      content: '→';
-      position: absolute;
-      right: -6px; top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.7rem;
-      color: rgba(0,255,179,0.5);
-    }
-    .resolve-value {
-      font-size: 0.7rem;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      white-space: nowrap;
-    }
-    .resolve-swatch {
-      width: 12px; height: 12px;
-      border-radius: 3px;
-      flex-shrink: 0;
-      border: 1px solid rgba(128,128,128,0.45);
-      transition: background 0.4s;
-    }
-    .resolve-mode {
-      margin-top: 0.75rem;
-      padding: 0.7rem 0.9rem;
-      background: rgba(0,255,179,0.08);
-      border: 1px solid rgba(0,255,179,0.28);
-      border-radius: 6px;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      font-weight: 600;
-      color: var(--cyan);
-    }
-    [data-theme="light"] .resolve-mode {
-      background: rgba(6,121,79,0.1);
-      border-color: rgba(6,121,79,0.45);
-      color: #06794f;
-    }
-
-    @media (max-width: 900px) {
-      .demo-body { grid-template-columns: 1fr; }
-      .demo-header { flex-direction: column; align-items: stretch; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IBM+Plex+Mono&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261208h">
 </head>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
 
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="progress-bar" aria-hidden="true"></div>
-
-<div class="loader" aria-hidden="true"><span class="loader-text">01</span></div>
-
-<nav class="nav" aria-label="Primary">
-  <a href="index.html" class="nav-name">Ellis V.</a>
+<header class="nav">
+  <a href="index.html" class="nav-name">Ellis Victoria</a>
   <div class="nav-right">
-    <a href="index.html#work" class="nav-back" data-hover>← Back to work</a>
-    <button type="button" class="theme-toggle" data-hover aria-label="Toggle light and dark theme" aria-pressed="false">
+    <button type="button" class="theme-toggle" aria-label="Switch between light and dark theme" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-dot" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <a href="contact.html" class="btn-touch">Get in touch</a>
   </div>
-</nav>
+</header>
 
-<div class="page" id="main">
-
-  <!-- HERO -->
-  <header class="cs-hero">
-    <div class="cs-eyebrow">Case Study · 01 · Critical TechWorks</div>
-    <h1 class="cs-title">
-      <span class="cs-title-line"><span>Multi-Brand</span></span>
-      <span class="cs-title-line"><span class="outline">Design System</span></span>
-    </h1>
-    <p class="cs-subtitle">One component library faithfully representing six distinct brand identities — built once, deployed everywhere, with zero duplication.</p>
-  </header>
-
-  <!-- META -->
-  <div class="cs-meta">
-    <div class="cs-meta-cell"><div class="cs-meta-key">Year</div><div class="cs-meta-val">2022 — Present</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Role</div><div class="cs-meta-val">Lead Product Designer</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Scope</div><div class="cs-meta-val">6+ Brand Identities</div></div>
-    <div class="cs-meta-cell"><div class="cs-meta-key">Scale</div><div class="cs-meta-val">Global / Enterprise</div></div>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Site menu">
+  <nav class="menu-links" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:elliss.vitoria@gmail.com">elliss.vitoria@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
   </div>
-
-  <!-- AT A GLANCE EXECUTIVE SUMMARY -->
-  <div class="cs-exec-summary fade-up">
-    <div class="cs-exec-title">⚡ Executive Summary (30-Sec Scan)</div>
-    <div class="cs-exec-grid">
-      <div>
-        <div class="cs-exec-item-title">Core Challenge</div>
-        <div class="cs-exec-item-value">Unify 6 distinct brand identities (BMW, MINI, Motorrad, Rolls-Royce, Alpina, Alphabet) into 1 component library without duplication.</div>
-      </div>
-      <div>
-        <div class="cs-exec-item-title">Architectural Solution</div>
-        <div class="cs-exec-item-value">3-layer token structure: <strong>307 Primitives</strong> → <strong>1,127 Brand Aliases</strong> → <strong>Component Tokens</strong> with light/dark modes.</div>
-      </div>
-      <div>
-        <div class="cs-exec-item-title">Quantified Impact</div>
-        <div class="cs-exec-item-value"><strong>0% component duplication</strong> across 6 brands, <strong>100% WCAG 2.2 AA</strong> contrast compliance, and automated Storybook parity audits.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISUAL -->
-  <div class="cs-visual">
-    <img src="neo-banner.webp" alt="NEO multi-brand design system" loading="lazy">
-  </div>
-
-  <!-- OVERVIEW -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Overview</div>
-    <h2 class="cs-heading fade-up">One system.<br><em>Six identities.</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p>Designing a single component library that can faithfully represent six distinct brand identities — each with their own visual language, typography, colour philosophy and interaction patterns — without duplicating components or fracturing the system.</p>
-        <p>The challenge was architectural: how do you build once and deploy everywhere, while preserving each brand's identity so thoroughly that no user ever notices they're looking at the same component underneath?</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p>The answer was a layered Figma variable architecture split across dedicated collections — <strong>Primitives</strong> for raw values, a <strong>Brand</strong> collection where <strong>BMW</strong>, <strong>MINI</strong>, <strong>Motorrad</strong>, <strong>Rolls-Royce</strong>, <strong>Alpina</strong> and <strong>Alphabet</strong> each live as their own mode, and <strong>Public</strong> collections for shared colour, sizing and typography. Switching a single brand mode cascades through every alias, restyling 100% of components instantly.</p>
-        <p>Tokens are grouped by component — <code>accordion</code>, <code>badge</code>, <code>button</code>, <code>cards</code>, <code>checkbox</code> and more — and resolve through <code>light</code> and <code>dark</code> modes, so one definition stays consistent across every brand and theme. This case documents that token structure and how it scaled across global teams.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPROACH -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Architecture</div>
-    <h2 class="cs-heading fade-up">The three-layer<br><em>token model</em></h2>
-    <div class="cs-grid">
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Layer 01</div>
-        <h3 class="cs-grid-title">Primitives — Raw Values</h3>
-        <p class="cs-grid-desc">The foundation: <code>_Primitives</code> (307 values) plus shared <code>Public</code> collections for colour (76), sizing (40) and typography (3). Pure literal values — hex, px, type — with no brand context or meaning.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Layer 02</div>
-        <h3 class="cs-grid-title">Brand — Semantic Aliases</h3>
-        <p class="cs-grid-desc">The <code>_Brand</code> collection — 1,127 variables. Each brand (BMW, MINI, Motorrad, Rolls-Royce, Alpina, Alphabet) resolves through its own <code>light</code> and <code>dark</code> modes, aliasing straight back to Primitives.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Layer 03</div>
-        <h3 class="cs-grid-title">Component Tokens</h3>
-        <p class="cs-grid-desc">Within <code>_Brand</code>, tokens are grouped per component — <code>button</code> (65), <code>cards</code> (24), <code>checkbox</code> (41), <code>accordion</code> (21) and more. Every property maps to a semantic alias, never a raw value.</p>
-      </div>
-      <div class="cs-grid-item fade-up">
-        <div class="cs-grid-num">Outcome</div>
-        <h3 class="cs-grid-title">One swap, full cascade</h3>
-        <p class="cs-grid-desc">Switching a brand mode re-resolves all 1,127 aliases at once. Add <code>_Breakpoint</code> (431) and <code>Alphabets-Localization</code> (11) and the system spans brand, theme, screen size and locale.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE BRAND SWAP DEMO -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Interactive Demo</div>
-    <h2 class="cs-heading fade-up">Brand swap<br><em>in action</em></h2>
-    <p class="cs-prose fade-up" style="margin-bottom:2.5rem;">Switch between brand modes below. Every component updates simultaneously — no component logic changes. Only the active Semantic mode swaps, resolving to different Primitive values underneath.</p>
-
-    <div class="demo fade-up">
-      <div class="demo-header">
-        <span class="demo-title">Live Component Preview</span>
-        <div class="brand-switcher" role="group" aria-label="Select brand mode">
-          <button class="brand-btn" data-brand="bmw" data-hover aria-pressed="true">BMW</button>
-          <button class="brand-btn" data-brand="mini" data-hover aria-pressed="false">MINI</button>
-          <button class="brand-btn" data-brand="motorrad" data-hover aria-pressed="false">Motorrad</button>
-          <button class="brand-btn" data-brand="rollsroyce" data-hover aria-pressed="false">Rolls-Royce</button>
-          <button class="brand-btn" data-brand="alpina" data-hover aria-pressed="false">Alpina</button>
-          <button class="brand-btn" data-brand="alphabet" data-hover aria-pressed="false">Alphabet</button>
-        </div>
-      </div>
-
-      <div class="demo-body">
-        <!-- Themed component stage -->
-        <div class="comp-stage" id="comp-stage">
-          <div class="stage-meta">
-            <span class="stage-theme" id="stage-theme">Light</span>
-            <span class="stage-brand" id="stage-brand">BMW</span>
-          </div>
-          <button class="comp-btn" id="demo-btn">Primary Action</button>
-          <span class="comp-badge">Label</span>
-          <div class="comp-switch">
-            <span class="comp-switch-track on" id="demo-switch"><span class="comp-switch-knob"></span></span>
-            <span class="comp-switch-text">Enabled</span>
-          </div>
-          <div class="comp-field">
-            <span class="comp-field-label">Label</span>
-            <div class="comp-select" id="demo-select">
-              <span>Content</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </div>
-            <span class="comp-helper">Helper text message</span>
-          </div>
-        </div>
-
-        <!-- Token resolution panel -->
-        <div class="token-resolve" id="token-resolve"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DECISIONS -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Process</div>
-    <h2 class="cs-heading fade-up">How it<br><em>was built</em></h2>
-    <div class="cs-two-col">
-      <div class="cs-prose fade-up">
-        <p><strong>Brand audit &amp; tokenisation.</strong> Analysed all brand identities side by side — extracting shared structural patterns while preserving individual visual languages.</p>
-        <p><strong>Primitive foundation first.</strong> Established <code>_Primitives</code> (307) plus the shared <code>Public</code> colour, sizing and typography collections, with strict naming conventions enforced from day one.</p>
-        <p><strong>Brand modes.</strong> Each brand added inside <code>_Brand</code> with its own <code>light</code> and <code>dark</code> modes, so components stay brand-agnostic.</p>
-      </div>
-      <div class="cs-prose fade-up">
-        <p><strong>Component grouping.</strong> 1,127 brand variables organised into component groups — <code>button</code>, <code>cards</code>, <code>checkbox</code>, <code>accordion</code> — each pointing exclusively to semantic aliases.</p>
-        <p><strong>Responsive &amp; localisation.</strong> <code>_Breakpoint</code> (431) and <code>Alphabets-Localization</code> (11) extend the system across screen sizes and locales without touching components.</p>
-        <p><strong>Accessibility validation.</strong> Every brand mode validated independently for WCAG AA contrast across all component states.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- OUTCOMES -->
-  <section class="cs-section">
-    <div class="cs-label fade-up">Outcomes</div>
-    <h2 class="cs-heading fade-up">What was<br><em>delivered</em></h2>
-    <div class="cs-outcomes">
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">6</div><div class="cs-outcome-label">Brands × light / dark modes</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">1,127</div><div class="cs-outcome-label">Brand variables, zero duplication</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">307</div><div class="cs-outcome-label">Primitive source values</div></div>
-      <div class="cs-outcome fade-up"><div class="cs-outcome-num">100%</div><div class="cs-outcome-label">WCAG AA per brand mode</div></div>
-    </div>
-    <div class="cs-tags">
-      <span class="cs-tag">Figma Variables</span>
-      <span class="cs-tag">Tokens Studio</span>
-      <span class="cs-tag">Style Dictionary</span>
-      <span class="cs-tag">Multi-brand</span>
-      <span class="cs-tag">WCAG AA</span>
-      <span class="cs-tag">Design Tokens W3C</span>
-    </div>
-  </section>
-
-  <!-- NEXT -->
-  <a href="work-ai-agent.html" class="cs-next-link cs-next" data-hover style="display:block;">
-    <div class="cs-next-label">Next project</div>
-    <div class="cs-next-title">Build with AI Agents</div>
-    <span class="cs-next-arrow">→</span>
-  </a>
-
-  <footer class="footer">
-    <span>© 2026 Ellis Victoria</span>
-    <span>Porto, Portugal</span>
-  </footer>
-
 </div>
 
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="case.js"></script>
+<main id="main">
+  <header class="case-hero wrap">
+    <p class="case-eyebrow"><a href="index.html#work">← All work</a><span>Critical TechWorks · BMW Group</span></p>
+    <h1 class="case-title"><span class="ln"><span>One library,</span></span><span class="ln"><span>six car brands</span></span></h1>
+    <p class="case-sub">NEO is a component library and token system that lets BMW, MINI, MOTORRAD, Rolls-Royce, ALPINA and Alphabet share the same components.</p>
+    <dl class="case-meta">
+      <div><dt>Year</dt><dd>2022 – now</dd></div>
+      <div><dt>Role</dt><dd><span class="todo">[ADD: your exact role]</span></dd></div>
+      <div><dt>Company</dt><dd>Critical TechWorks</dd></div>
+      <div><dt>Scope</dt><dd>Six brands, light and dark</dd></div>
+    </dl>
+    <div class="case-cover">
+      <img src="neo-banner.webp" alt="NEO design system cover" width="1920" height="600" fetchpriority="high">
+      <p class="anno anno--d" aria-hidden="true"><svg class="arr" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M60 4 C 40 2, 16 12, 6 38 M6 38 L 15.8 29.5 M6 38 L 4.4 25.1"/></svg><span class="txt">it's tokens all the way down</span></p>
+    </div>
+  </header>
 
+  <section class="cs wrap">
+    <div class="cs-label"><b>01</b>The problem</div>
+    <div class="cs-body">
+      <h2>Six identities, <em>one</em> set of components</h2>
+      <div class="cs-cols">
+        <p>Each brand has its own visual language, typography, colour and interaction patterns. The usual answer is six component libraries that slowly drift apart.</p>
+        <p>The challenge was architectural: build every component once, and still let each brand look so much like itself that nobody notices the same component sits underneath.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>02</b>The structure</div>
+    <div class="cs-body">
+      <h2>Three layers of <em>tokens</em></h2>
+      <p>The system lives in Figma variables, split into collections. Switching one brand mode changes every component at once, without touching the components themselves.</p>
+      <div class="tiles three">
+        <div class="tile"><span class="k">Layer 01</span><h3>Primitives</h3><p>Raw values: hex, px, type. No brand and no meaning yet. <code>_Primitives</code> holds 307 of them, next to shared colour, sizing and typography collections.</p></div>
+        <div class="tile"><span class="k">Layer 02</span><h3>Brand aliases</h3><p>The <code>_Brand</code> collection. Each brand is its own mode, with light and dark, and points back to the primitives. 1,127 variables.</p></div>
+        <div class="tile"><span class="k">Layer 03</span><h3>Component tokens</h3><p>Grouped per component: <code>button</code>, <code>cards</code>, <code>checkbox</code>, <code>accordion</code> and more. Every property points to an alias, never a raw value.</p></div>
+      </div>
+      <p style="margin-top:1.5rem">On top of that sit <code>_Breakpoint</code> (431 variables) and <code>Alphabets-Localization</code> (11), so the system also covers screen size and locale.</p>
+    </div>
+  </section>
+
+  <section class="cs wrap" aria-labelledby="demo-title">
+    <div class="cs-label"><b>03</b>Try it</div>
+    <div class="cs-body">
+      <h2 id="demo-title">Swap the brand, <em>watch</em> it resolve</h2>
+      <p>A simplified version of how it behaves. Pick a brand and the same components restyle themselves. Only the active mode changes, and the panel shows which tokens resolve to which values.</p>
+
+      <div class="demo">
+        <div class="demo-header">
+          <span class="demo-title">Live component preview</span>
+          <div class="brand-switcher" role="group" aria-label="Select brand mode">
+            <button class="brand-btn" data-brand="bmw" aria-pressed="true">BMW</button>
+            <button class="brand-btn" data-brand="mini" aria-pressed="false">MINI</button>
+            <button class="brand-btn" data-brand="motorrad" aria-pressed="false">Motorrad</button>
+            <button class="brand-btn" data-brand="rollsroyce" aria-pressed="false">Rolls-Royce</button>
+            <button class="brand-btn" data-brand="alpina" aria-pressed="false">Alpina</button>
+            <button class="brand-btn" data-brand="alphabet" aria-pressed="false">Alphabet</button>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="comp-stage" id="comp-stage">
+            <div class="stage-meta">
+              <span class="stage-theme" id="stage-theme">Light</span>
+              <span class="stage-brand" id="stage-brand">BMW</span>
+            </div>
+            <button class="comp-btn" id="demo-btn" tabindex="-1">Primary Action</button>
+            <span class="comp-badge">Label</span>
+            <div class="comp-switch">
+              <span class="comp-switch-track on" id="demo-switch"><span class="comp-switch-knob"></span></span>
+              <span class="comp-switch-text">Enabled</span>
+            </div>
+            <div class="comp-field">
+              <span class="comp-field-label">Label</span>
+              <div class="comp-select" id="demo-select">
+                <span>Content</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+              <span class="comp-helper">Helper text message</span>
+            </div>
+          </div>
+          <div class="token-resolve" id="token-resolve" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>04</b>How it was built</div>
+    <div class="cs-body">
+      <h2>Step by step, <em>boring</em> on purpose</h2>
+      <ol class="steps">
+        <li><div><h3>Audit the brands side by side</h3><p>Pull out what the brands share structurally, and keep what makes each one different.</p></div></li>
+        <li><div><h3>Primitives first</h3><p>Raw values with strict naming from day one, before any brand logic.</p></div></li>
+        <li><div><h3>Brands as modes</h3><p>Each brand added inside <code>_Brand</code> with its own light and dark mode, so components stay brand-agnostic.</p></div></li>
+        <li><div><h3>Group tokens by component</h3><p>1,127 brand variables organised per component, each one pointing only at semantic aliases.</p></div></li>
+        <li><div><h3>Breakpoints and locales</h3><p>Screen sizes and languages added as separate collections, again without touching the components.</p></div></li>
+        <li><div><h3>Check accessibility per brand</h3><p>Every brand mode checked for WCAG 2.2 AA contrast across the component states.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs wrap">
+    <div class="cs-label"><b>05</b>In numbers</div>
+    <div class="cs-body">
+      <h2>What the system <em>holds</em></h2>
+      <div class="facts">
+        <div><span class="n">6</span><span class="l">brands, each with light and dark</span></div>
+        <div><span class="n">307</span><span class="l">primitive values</span></div>
+        <div><span class="n">1,127</span><span class="l">brand variables</span></div>
+        <div><span class="n">431</span><span class="l">breakpoint variables</span></div>
+      </div>
+      <p style="margin-top:2rem"><span class="todo">[ADD: real impact, e.g. teams using it, time saved, issues avoided, anything you can share]</span></p>
+      <ul class="tagrow" aria-label="Tools and topics">
+        <li>Figma variables</li><li>Tokens Studio</li><li>Style Dictionary</li><li>Multi-brand</li><li>WCAG 2.2</li><li>Storybook parity</li>
+      </ul>
+    </div>
+  </section>
+
+  <a href="work-ai-agent.html" class="case-next wrap">
+    <span class="k">Next project</span>
+    <span class="t"><span>Building with a custom AI agent</span><span class="a">→</span></span>
+  </a>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Ellis Victoria</span>
+  <span><a href="https://www.linkedin.com/in/ellissvictoria/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Porto, Portugal</span>
+</footer>
+
+<script src="site.js?v=20261208h"></script>
 <script>
-/* ── BRAND SWAP DEMO ─────────────────────────────────────────────── */
 (function () {
   'use strict';
-  const brands = {
-    bmw:        { name:'BMW',         primary:'#1C69D4', onPrimary:'#ffffff', font:"'Overpass', 'Helvetica Neue', Arial, sans-serif",         radius:'4px',   transform:'none',      spacing:'0.02em', theme:'light', prim:'Colors/blue/500',   shape:'radius/sm',   type:'type/sentence' },
-    mini:       { name:'MINI',        primary:'#017EA4', onPrimary:'#ffffff', font:"'Poppins', 'Trebuchet MS', sans-serif",         radius:'999px', transform:'none',      spacing:'0.02em', theme:'light', prim:'Colors/teal/600',   shape:'radius/pill', type:'type/sentence' },
-    motorrad:   { name:'Motorrad',    primary:'#0D0D0D', onPrimary:'#ffffff', font:"'Oswald', 'Arial Narrow', sans-serif",         radius:'0',     transform:'uppercase', spacing:'0.05em', theme:'light', prim:'Colors/black/900',  shape:'radius/none', type:'type/upper' },
-    rollsroyce: { name:'Rolls-Royce', primary:'#6D30A7', onPrimary:'#ffffff', font:"'Playfair Display', Georgia, serif",         radius:'999px', transform:'uppercase', spacing:'0.18em', theme:'light', prim:'Colors/purple/600', shape:'radius/pill', type:'type/upper-wide' },
-    alpina:     { name:'Alpina',      primary:'#9FE6CC', onPrimary:'#0A1A14', font:"'Jost', 'Inter', sans-serif",         radius:'999px', transform:'none',      spacing:'0.02em', theme:'dark',  prim:'Colors/mint/300',   shape:'radius/pill', type:'type/sentence' },
-    alphabet:   { name:'Alphabet',    primary:'#484EA0', onPrimary:'#ffffff', font:"'Roboto', 'Century Gothic', sans-serif",         radius:'999px', transform:'none',      spacing:'0.02em', theme:'light', prim:'Colors/indigo/500', shape:'radius/pill', type:'type/sentence' }
+  var brands = {
+    bmw:        { name:'BMW',         primary:'#1C69D4', onPrimary:'#ffffff', font:"'Overpass', 'Helvetica Neue', Arial, sans-serif",     radius:'4px',   transform:'none',      spacing:'0.02em', theme:'light', prim:'Colors/blue/500',   shape:'radius/sm',   },
+    mini:       { name:'MINI',        primary:'#017EA4', onPrimary:'#ffffff', font:"'Poppins', 'Trebuchet MS', sans-serif",               radius:'999px', transform:'none',      spacing:'0.02em', theme:'light', prim:'Colors/teal/600',   shape:'radius/pill' },
+    motorrad:   { name:'Motorrad',    primary:'#0D0D0D', onPrimary:'#ffffff', font:"'Oswald', 'Arial Narrow', sans-serif",                radius:'0',     transform:'uppercase', spacing:'0.05em', theme:'light', prim:'Colors/black/900',  shape:'radius/none' },
+    rollsroyce: { name:'Rolls-Royce', primary:'#6D30A7', onPrimary:'#ffffff', font:"'Playfair Display', Georgia, serif",                  radius:'999px', transform:'uppercase', spacing:'0.18em', theme:'light', prim:'Colors/purple/600', shape:'radius/pill' },
+    alpina:     { name:'Alpina',      primary:'#9FE6CC', onPrimary:'#0A1A14', font:"'Jost', 'Inter', sans-serif",                         radius:'999px', transform:'none',      spacing:'0.02em', theme:'dark',  prim:'Colors/mint/300',   shape:'radius/pill' },
+    alphabet:   { name:'Alphabet',    primary:'#484EA0', onPrimary:'#ffffff', font:"'Roboto', 'Century Gothic', sans-serif",              radius:'999px', transform:'none',      spacing:'0.02em', theme:'light', prim:'Colors/indigo/500', shape:'radius/pill' }
   };
-
-  const stage   = document.getElementById('comp-stage');
-  const btn     = document.getElementById('demo-btn');
-  const sw       = document.getElementById('demo-switch');
-  const select  = document.getElementById('demo-select');
-  const panel   = document.getElementById('token-resolve');
-  const stageTheme = document.getElementById('stage-theme');
-  const stageBrand = document.getElementById('stage-brand');
-  const buttons = document.querySelectorAll('.brand-btn');
+  var stage = document.getElementById('comp-stage');
+  var btn = document.getElementById('demo-btn');
+  var sw = document.getElementById('demo-switch');
+  var select = document.getElementById('demo-select');
+  var panel = document.getElementById('token-resolve');
+  var stageTheme = document.getElementById('stage-theme');
+  var stageBrand = document.getElementById('stage-brand');
+  var buttons = document.querySelectorAll('.brand-btn');
 
   function swapBrand(key) {
-    const b = brands[key];
+    var b = brands[key];
     if (!b) return;
-
-    buttons.forEach(button => {
-      const active = button.dataset.brand === key;
+    buttons.forEach(function (button) {
+      var active = button.dataset.brand === key;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
       button.style.background = active ? b.primary : '';
       button.style.color = active ? b.onPrimary : '';
     });
-
     stage.classList.toggle('dark', b.theme === 'dark');
     stage.style.setProperty('--stage-font', b.font);
     stageTheme.textContent = b.theme === 'dark' ? 'Dark' : 'Light';
     stageBrand.textContent = b.name;
-
-    btn.style.background = b.primary;
-    btn.style.color = b.onPrimary;
-    btn.style.borderRadius = b.radius;
-    btn.style.textTransform = b.transform;
-    btn.style.letterSpacing = b.spacing;
-
-    sw.style.background = b.primary;
-    select.style.borderColor = b.primary;
-
-    panel.innerHTML = `
-      <div class="resolve-head">Token Resolution · ${b.name} · ${b.theme.toUpperCase()}</div>
-      <div class="resolve-row"><span class="resolve-name">button/bg</span><span class="resolve-arrow"></span><span class="resolve-value"><span class="resolve-swatch" style="background:${b.primary}"></span> ${b.name}/primaryColor/BC-2</span></div>
-      <div class="resolve-row"><span class="resolve-name">${b.name}/primaryColor/BC-2</span><span class="resolve-arrow"></span><span class="resolve-value"><span class="resolve-swatch" style="background:${b.primary}"></span> ${b.prim}</span></div>
-      <div class="resolve-row"><span class="resolve-name">button/fg</span><span class="resolve-arrow"></span><span class="resolve-value"><span class="resolve-swatch" style="background:${b.onPrimary}"></span> Colors ${b.name}/greyScale/GS-0</span></div>
-      <div class="resolve-row"><span class="resolve-name">button/radius</span><span class="resolve-arrow"></span><span class="resolve-value">${b.shape}</span></div>
-      <div class="resolve-mode">MODE: ${b.name} · ${b.theme.toUpperCase()}</div>
-    `;
+    btn.style.background = b.primary; btn.style.color = b.onPrimary;
+    btn.style.borderRadius = b.radius; btn.style.textTransform = b.transform; btn.style.letterSpacing = b.spacing;
+    sw.style.background = b.primary; select.style.borderColor = b.primary;
+    panel.innerHTML =
+      '<div class="resolve-head">Token resolution · ' + b.name + ' · ' + b.theme.toUpperCase() + '</div>' +
+      '<div class="resolve-row"><span class="resolve-name">button/bg</span><span class="resolve-arrow"></span><span class="resolve-value"><span class="resolve-swatch" style="background:' + b.primary + '"></span> ' + b.name + '/primaryColor/BC-2</span></div>' +
+      '<div class="resolve-row"><span class="resolve-name">' + b.name + '/primaryColor/BC-2</span><span class="resolve-arrow"></span><span class="resolve-value"><span class="resolve-swatch" style="background:' + b.primary + '"></span> ' + b.prim + '</span></div>' +
+      '<div class="resolve-row"><span class="resolve-name">button/fg</span><span class="resolve-arrow"></span><span class="resolve-value"><span class="resolve-swatch" style="background:' + b.onPrimary + '"></span> Colors ' + b.name + '/greyScale/GS-0</span></div>' +
+      '<div class="resolve-row"><span class="resolve-name">button/radius</span><span class="resolve-arrow"></span><span class="resolve-value">' + b.shape + '</span></div>' +
+      '<div class="resolve-mode">MODE: ' + b.name + ' · ' + b.theme.toUpperCase() + '</div>';
   }
-
-  buttons.forEach(button => {
-    button.addEventListener('click', () => swapBrand(button.dataset.brand));
-  });
-
+  buttons.forEach(function (button) { button.addEventListener('click', function () { swapBrand(button.dataset.brand); }); });
   swapBrand('bmw');
 })();
 </script>
-
 </body>
 </html>
